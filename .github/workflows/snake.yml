@@ -1,4 +1,4 @@
-name: Generate Contribution Snake
+name: Update Profile Analytics & Contribution Snake
 
 on:
   schedule:
@@ -12,24 +12,33 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: profile-assets-output
+  cancel-in-progress: true
+
 jobs:
-  generate:
+  generate-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
-      - name: Generate Contribution Snake SVGs
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#38BDF8&color_dots=#EBEDF0,#9BE9A8,#40C463,#30A14E,#216E39
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#38BDF8&color_dots=#161B22,#0D3A58,#0284C7,#38BDF8,#A855F7
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Push Snake SVGs to Output Branch
-        uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
+      - name: Generate Profile SVGs (Snake, 3D Skyline, Stats, Languages, Streak)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: python3 scripts/generate_profile_svgs.py --owner "${GITHUB_REPOSITORY_OWNER}" --out-dir /tmp/dist
+
+      - name: Publish SVGs to output branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan output-build
+          git rm -rf . >/dev/null 2>&1 || true
+          git clean -fdx
+          cp -f /tmp/dist/*.svg .
+          git add *.svg
+          git commit -m "chore(assets): update generated profile SVGs"
+          git push --force origin output-build:refs/heads/output

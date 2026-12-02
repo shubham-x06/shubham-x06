@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CYBER_SNAKE // Shubham Mittal Arcade</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CYBER_SNAKE v3.0 // Shubham Mittal Arcade</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
@@ -13,9 +13,10 @@
       margin: 0;
       padding: 0;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
     body {
-      background: #06080F;
+      background: radial-gradient(circle at 20% 10%, #0D1528 0%, #06080F 55%, #030407 100%);
       color: #F8FAFC;
       font-family: 'Fira Code', monospace;
       min-height: 100vh;
@@ -24,23 +25,25 @@
       align-items: center;
       justify-content: center;
       overflow-x: hidden;
-      padding: 20px;
+      padding: 16px;
     }
     .crt-overlay {
       position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+      inset: 0;
+      background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.02), rgba(0, 255, 0, 0.01), rgba(168, 85, 247, 0.02));
       background-size: 100% 3px, 6px 100%;
       pointer-events: none;
       z-index: 100;
     }
     .arcade-container {
-      background: #0A0E1A;
-      border: 2px solid #1E293B;
-      border-radius: 16px;
-      box-shadow: 0 0 40px rgba(56, 189, 248, 0.15), inset 0 0 20px rgba(0, 0, 0, 0.8);
-      padding: 24px;
-      max-width: 680px;
+      background: rgba(10, 14, 26, 0.94);
+      border: 1.5px solid #1E293B;
+      border-radius: 18px;
+      box-shadow: 0 0 50px rgba(56, 189, 248, 0.14), 0 0 80px rgba(168, 85, 247, 0.08), inset 0 0 24px rgba(0, 0, 0, 0.85);
+      padding: 20px;
+      max-width: 620px;
       width: 100%;
       position: relative;
       display: flex;
@@ -52,31 +55,46 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
       padding-bottom: 12px;
       border-bottom: 1px solid #1E293B;
+    }
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .arcade-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 20px;
       font-weight: 900;
       letter-spacing: 2px;
-      background: linear-gradient(90deg, #38BDF8, #A855F7);
+      background: linear-gradient(90deg, #38BDF8, #818CF8, #A855F7);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    }
+    .arcade-sub {
+      font-size: 10px;
+      color: #64748B;
+      letter-spacing: 1px;
+    }
+    .header-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
     .hud {
-      display: flex;
-      gap: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
       width: 100%;
-      justify-content: space-around;
       background: #07090E;
       border: 1px solid #1E293B;
-      border-radius: 8px;
-      padding: 10px 16px;
-      margin-bottom: 16px;
-      font-size: 13px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
     .hud-item {
       display: flex;
@@ -85,7 +103,7 @@
     }
     .hud-label {
       color: #64748B;
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 1px;
     }
     .hud-val {
@@ -94,28 +112,81 @@
       font-size: 16px;
       margin-top: 2px;
     }
+    .hud-val.combo { color: #C084FC; }
+    .hud-val.hi { color: #FBBF24; }
+    .telemetry-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #94A3B8;
+      background: #060912;
+      border: 1px solid #172033;
+      border-radius: 8px;
+      padding: 6px 12px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .combo-track {
+      width: 90px;
+      height: 6px;
+      background: #1E293B;
+      border-radius: 99px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .combo-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38BDF8, #A855F7);
+      transition: width 0.08s linear;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1 / 1;
+    }
     #gameCanvas {
+      width: 100%;
+      height: 100%;
       background: #05070B;
       border: 2px solid #1E293B;
-      border-radius: 8px;
-      box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.9);
+      border-radius: 10px;
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.95);
       display: block;
+      touch-action: none;
+    }
+    .legend {
+      margin-top: 10px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 11px;
+      color: #94A3B8;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      margin-right: 4px;
     }
     .instructions {
-      margin-top: 14px;
+      margin-top: 10px;
       font-size: 11px;
       color: #64748B;
       text-align: center;
-      line-height: 1.6;
+      line-height: 1.55;
     }
-    .keys {
-      color: #38BDF8;
-      font-weight: 600;
-    }
+    .keys { color: #38BDF8; font-weight: 600; }
     .footer-actions {
-      margin-top: 16px;
+      margin-top: 14px;
       display: flex;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       width: 100%;
       justify-content: center;
     }
@@ -124,12 +195,12 @@
       border: 1px solid #334155;
       color: #E2E8F0;
       font-family: 'Fira Code', monospace;
-      font-size: 12px;
-      padding: 8px 16px;
-      border-radius: 6px;
+      font-size: 11.5px;
+      padding: 7px 13px;
+      border-radius: 7px;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -138,33 +209,32 @@
       background: #1E293B;
       border-color: #38BDF8;
       color: #38BDF8;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
     }
     .btn-primary {
-      background: #0284C7;
+      background: linear-gradient(135deg, #0284C7, #6366F1);
       border-color: #38BDF8;
       color: #FFFFFF;
       font-weight: 600;
     }
     .btn-primary:hover {
-      background: #0369A1;
+      filter: brightness(1.12);
       color: #FFFFFF;
     }
-    /* Mobile Controls */
     .mobile-controls {
       display: none;
-      grid-template-columns: repeat(3, 56px);
+      grid-template-columns: repeat(3, 54px);
       grid-gap: 8px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
     .d-btn {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       background: #111827;
       border: 1px solid #334155;
       border-radius: 10px;
       color: #38BDF8;
-      font-size: 20px;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -172,11 +242,12 @@
     }
     .d-btn:active {
       background: #38BDF8;
-      color: #000;
+      color: #05070B;
     }
     @media (max-width: 600px) {
       .mobile-controls { display: grid; }
-      #gameCanvas { width: 100% !important; height: auto !important; }
+      .arcade-container { padding: 14px; }
+      .hud { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -185,14 +256,25 @@
 
   <div class="arcade-container">
     <div class="arcade-header">
-      <div class="arcade-title">CYBER_SNAKE v2.0</div>
-      <button id="soundBtn" class="btn">🔊 Sound: ON</button>
+      <div class="title-wrap">
+        <div class="arcade-title">CYBER_SNAKE v3.0</div>
+        <div class="arcade-sub">COMMIT RUNNER // @SHUBHAM-X06</div>
+      </div>
+      <div class="header-btns">
+        <button id="modeBtn" class="btn" title="Toggle Solid vs Portal Walls">Walls: SOLID</button>
+        <button id="pauseBtn" class="btn" title="Pause or Resume (P)">Pause</button>
+        <button id="soundBtn" class="btn" title="Toggle Synth Audio">Sound: ON</button>
+      </div>
     </div>
 
     <div class="hud">
       <div class="hud-item">
-        <span class="hud-label">COMMITS EATEN</span>
+        <span class="hud-label">SCORE</span>
         <span id="scoreVal" class="hud-val">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">COMBO</span>
+        <span id="comboVal" class="hud-val combo">x1</span>
       </div>
       <div class="hud-item">
         <span class="hud-label">LEVEL</span>
@@ -200,13 +282,19 @@
       </div>
       <div class="hud-item">
         <span class="hud-label">HIGH SCORE</span>
-        <span id="highScoreVal" class="hud-val">0</span>
+        <span id="highScoreVal" class="hud-val hi">0</span>
       </div>
     </div>
 
-    <canvas id="gameCanvas" width="480" height="480"></canvas>
+    <div class="telemetry-bar">
+      <span id="eventFeed">SYS READY :: Press SPACE or Arrow/WASD to deploy</span>
+      <div class="combo-track" title="Combo timer"><div id="comboFill" class="combo-fill"></div></div>
+    </div>
 
-    <!-- Mobile D-Pad -->
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="480" height="480"></canvas>
+    </div>
+
     <div class="mobile-controls">
       <div></div>
       <div class="d-btn" id="dUp">▲</div>
@@ -216,14 +304,20 @@
       <div class="d-btn" id="dRight">▶</div>
     </div>
 
+    <div class="legend">
+      <span><span class="dot" style="background:#38BDF8;"></span>Commit (+1)</span>
+      <span><span class="dot" style="background:#A855F7;"></span>Release (+3)</span>
+      <span><span class="dot" style="background:#FBBF24;"></span>PR Merge (+5)</span>
+    </div>
+
     <div class="instructions">
-      Use <span class="keys">Arrow Keys</span> or <span class="keys">W A S D</span> to steer.<br/>
-      Eat <span style="color:#38BDF8;">Cyan Commits</span> &amp; <span style="color:#A855F7;">Violet Releases</span>. Avoid walls &amp; self-collision!
+      <span class="keys">WASD / Arrows</span> or <span class="keys">Swipe</span> to steer • <span class="keys">P</span> Pause • <span class="keys">SPACE</span> Start / Restart
     </div>
 
     <div class="footer-actions">
-      <button id="restartBtn" class="btn btn-primary">🔄 New Game</button>
+      <button id="restartBtn" class="btn btn-primary">New Run</button>
       <a href="https://github.com/shubham-x06" class="btn">← Shubham's GitHub</a>
+      <a href="https://shubham-mittal.vercel.app/" class="btn" target="_blank" rel="noopener">Portfolio ↗</a>
     </div>
   </div>
 
@@ -231,40 +325,69 @@
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const scoreVal = document.getElementById('scoreVal');
+    const comboVal = document.getElementById('comboVal');
     const levelVal = document.getElementById('levelVal');
     const highScoreVal = document.getElementById('highScoreVal');
+    const eventFeed = document.getElementById('eventFeed');
+    const comboFill = document.getElementById('comboFill');
     const soundBtn = document.getElementById('soundBtn');
+    const modeBtn = document.getElementById('modeBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
     const restartBtn = document.getElementById('restartBtn');
 
     const GRID_SIZE = 24;
     const CELL_SIZE = canvas.width / GRID_SIZE; // 20px
+    const COMBO_WINDOW_MS = 4500;
+
+    const REPO_EVENTS = [
+      'commit -> RecoveryPilot (SHA-256 audit)',
+      'merge PR -> OneBusAway/sidecar',
+      'push -> custom-logger (BlockingQueue)',
+      'fix -> OneBusAway/onebusaway-ios',
+      'deploy -> leetcode_ai_extension (MV3)',
+      'train -> business-entity-resolution (LGBM)',
+      'sync -> shubham-x06/shubham-x06',
+    ];
 
     let snake = [];
     let direction = { x: 1, y: 0 };
-    let nextDirection = { x: 1, y: 0 };
-    let food = { x: 15, y: 12, type: 'commit' };
+    let dirQueue = [];
+    let food = { x: 16, y: 12, type: 'commit' };
+    let bonusOrb = null; // { x, y, expiresAt }
+    let particles = [];
+    let floatingTexts = [];
     let score = 0;
     let level = 1;
-    let highScore = localStorage.getItem('shubham_snake_hi') || 0;
+    let combo = 1;
+    let comboExpiresAt = 0;
+    let highScore = 0;
+    try {
+      highScore = parseInt(localStorage.getItem('shubham_snake_hi') || '0', 10) || 0;
+    } catch (e) { highScore = 0; }
     highScoreVal.textContent = highScore;
-    let gameOver = false;
+
+    let portalMode = false;
     let soundEnabled = true;
-    let gameLoopId = null;
-    let speedMs = 110;
+    // status: 'ready' | 'playing' | 'paused' | 'gameover'
+    let status = 'ready';
+    let stepIntervalMs = 115;
+    let lastTickAt = 0;
+    let lastFrameAt = 0;
 
     // Web Audio Synthesizer
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let audioCtx = null;
 
-    function playBeep(freq, type, duration) {
+    function playBeep(freq, type, duration, vol = 0.08) {
       if (!soundEnabled) return;
       try {
         if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = type || 'sine';
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -273,222 +396,509 @@
       } catch (e) {}
     }
 
-    function initGame() {
+    function drawRoundRect(x, y, w, h, r) {
+      if (typeof ctx.roundRect === 'function') {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+    }
+
+    function resetBoard(autoStart = false) {
       snake = [
         { x: 10, y: 12 },
         { x: 9, y: 12 },
-        { x: 8, y: 12 }
+        { x: 8, y: 12 },
+        { x: 7, y: 12 }
       ];
       direction = { x: 1, y: 0 };
-      nextDirection = { x: 1, y: 0 };
+      dirQueue = [];
       score = 0;
       level = 1;
-      speedMs = 110;
-      scoreVal.textContent = score;
-      levelVal.textContent = level;
-      gameOver = false;
+      combo = 1;
+      comboExpiresAt = 0;
+      stepIntervalMs = 115;
+      bonusOrb = null;
+      particles = [];
+      floatingTexts = [];
+      scoreVal.textContent = '0';
+      comboVal.textContent = 'x1';
+      levelVal.textContent = '1';
+      comboFill.style.width = '0%';
+      pauseBtn.textContent = 'Pause';
       spawnFood();
-      if (gameLoopId) clearInterval(gameLoopId);
-      gameLoopId = setInterval(gameStep, speedMs);
+      status = autoStart ? 'playing' : 'ready';
+      eventFeed.textContent = autoStart
+        ? 'PIPELINE LIVE :: Collecting commits...'
+        : 'SYS READY :: Press SPACE or Arrow/WASD to deploy';
+      lastTickAt = performance.now();
+    }
+
+    function freeCell() {
+      for (let tries = 0; tries < 300; tries++) {
+        const rx = Math.floor(Math.random() * GRID_SIZE);
+        const ry = Math.floor(Math.random() * GRID_SIZE);
+        const onSnake = snake.some(s => s.x === rx && s.y === ry);
+        const onFood = food && food.x === rx && food.y === ry;
+        const onBonus = bonusOrb && bonusOrb.x === rx && bonusOrb.y === ry;
+        if (!onSnake && !onFood && !onBonus) return { x: rx, y: ry };
+      }
+      return { x: 0, y: 0 };
     }
 
     function spawnFood() {
-      while (true) {
-        const rx = Math.floor(Math.random() * GRID_SIZE);
-        const ry = Math.floor(Math.random() * GRID_SIZE);
-        const collision = snake.some(s => s.x === rx && s.y === ry);
-        if (!collision) {
-          const isSpecial = Math.random() < 0.25;
-          food = { x: rx, y: ry, type: isSpecial ? 'release' : 'commit' };
-          break;
-        }
+      const pos = freeCell();
+      const isRelease = Math.random() < 0.25;
+      food = { x: pos.x, y: pos.y, type: isRelease ? 'release' : 'commit' };
+
+      if (!bonusOrb && Math.random() < 0.16) {
+        const bPos = freeCell();
+        bonusOrb = { x: bPos.x, y: bPos.y, expiresAt: performance.now() + 7500 };
       }
     }
 
-    function gameStep() {
-      if (gameOver) return;
+    function spawnBurst(gx, gy, color, count = 14) {
+      const cx = gx * CELL_SIZE + CELL_SIZE / 2;
+      const cy = gy * CELL_SIZE + CELL_SIZE / 2;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const speed = 1.2 + Math.random() * 2.8;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1.0,
+          color,
+          size: 2 + Math.random() * 2.5,
+        });
+      }
+    }
 
-      direction = { ...nextDirection };
-      const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+    function addFloatText(gx, gy, text, color) {
+      floatingTexts.push({
+        x: gx * CELL_SIZE + CELL_SIZE / 2,
+        y: gy * CELL_SIZE,
+        text,
+        color,
+        life: 1.0,
+      });
+    }
 
-      // Wall Collision
-      if (head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE) {
-        endGame();
+    function enqueueDirection(dx, dy) {
+      if (status === 'ready') {
+        status = 'playing';
+        eventFeed.textContent = 'PIPELINE LIVE :: Collecting commits...';
+        lastTickAt = performance.now();
+      }
+      if (status !== 'playing') return;
+
+      const lastDir = dirQueue.length > 0 ? dirQueue[dirQueue.length - 1] : direction;
+      // Ignore same direction or 180-degree opposite reversal
+      if ((dx === lastDir.x && dy === lastDir.y) || (dx === -lastDir.x && dy === -lastDir.y)) {
+        return;
+      }
+      if (dirQueue.length < 2) {
+        dirQueue.push({ x: dx, y: dy });
+      }
+    }
+
+    function stepLogic(now) {
+      if (status !== 'playing') return;
+
+      if (bonusOrb && now > bonusOrb.expiresAt) {
+        bonusOrb = null;
+      }
+      if (combo > 1 && now > comboExpiresAt) {
+        combo = 1;
+        comboVal.textContent = 'x1';
+        comboFill.style.width = '0%';
+      }
+
+      if (dirQueue.length > 0) {
+        direction = dirQueue.shift();
+      }
+
+      let nx = snake[0].x + direction.x;
+      let ny = snake[0].y + direction.y;
+
+      if (portalMode) {
+        nx = (nx + GRID_SIZE) % GRID_SIZE;
+        ny = (ny + GRID_SIZE) % GRID_SIZE;
+      } else if (nx < 0 || nx >= GRID_SIZE || ny < 0 || ny >= GRID_SIZE) {
+        triggerGameOver();
         return;
       }
 
-      // Self Collision
-      for (let segment of snake) {
-        if (segment.x === head.x && segment.y === head.y) {
-          endGame();
+      const head = { x: nx, y: ny };
+      const willEatFood = head.x === food.x && head.y === food.y;
+      const willEatBonus = bonusOrb && head.x === bonusOrb.x && head.y === bonusOrb.y;
+
+      // Tail moves away unless eating, so exclude last segment when not growing
+      const checkLen = (willEatFood || willEatBonus) ? snake.length : snake.length - 1;
+      for (let i = 0; i < checkLen; i++) {
+        if (snake[i].x === head.x && snake[i].y === head.y) {
+          triggerGameOver();
           return;
         }
       }
 
       snake.unshift(head);
 
-      // Check Food Collision
-      if (head.x === food.x && head.y === food.y) {
-        const pts = food.type === 'release' ? 3 : 1;
-        score += pts;
-        scoreVal.textContent = score;
+      if (willEatFood || willEatBonus) {
+        let basePts = 1;
+        let nodeColor = '#38BDF8';
+        if (willEatBonus) {
+          basePts = 5;
+          nodeColor = '#FBBF24';
+          bonusOrb = null;
+        } else if (food.type === 'release') {
+          basePts = 3;
+          nodeColor = '#C084FC';
+        }
+
+        if (now <= comboExpiresAt) {
+          combo = Math.min(4, combo + 1);
+        } else {
+          combo = 1;
+        }
+        comboExpiresAt = now + COMBO_WINDOW_MS;
+        comboVal.textContent = `x${combo}`;
+
+        const earned = basePts * combo;
+        score += earned;
+        scoreVal.textContent = String(score);
 
         if (score > highScore) {
           highScore = score;
-          highScoreVal.textContent = highScore;
-          localStorage.setItem('shubham_snake_hi', highScore);
+          highScoreVal.textContent = String(highScore);
+          try { localStorage.setItem('shubham_snake_hi', String(highScore)); } catch (e) {}
         }
 
-        playBeep(food.type === 'release' ? 659 : 440, 'triangle', 0.15);
+        spawnBurst(head.x, head.y, nodeColor, willEatBonus ? 20 : 12);
+        addFloatText(head.x, head.y, combo > 1 ? `+${earned} (x${combo})` : `+${earned}`, nodeColor);
+        eventFeed.textContent = REPO_EVENTS[Math.floor(Math.random() * REPO_EVENTS.length)];
+        playBeep(willEatBonus ? 784 : (food.type === 'release' ? 620 : 440), 'triangle', 0.14);
 
-        // Level Up
-        if (score % 8 === 0) {
-          level++;
-          levelVal.textContent = level;
-          speedMs = Math.max(60, speedMs - 8);
-          clearInterval(gameLoopId);
-          gameLoopId = setInterval(gameStep, speedMs);
-          playBeep(880, 'sine', 0.25);
+        const newLevel = Math.floor(score / 12) + 1;
+        if (newLevel > level) {
+          level = newLevel;
+          levelVal.textContent = String(level);
+          stepIntervalMs = Math.max(58, 115 - (level - 1) * 7);
+          playBeep(880, 'sine', 0.22, 0.1);
         }
 
-        spawnFood();
+        if (willEatFood) spawnFood();
       } else {
         snake.pop();
       }
-
-      draw();
     }
 
-    function draw() {
-      // Clear Background
+    function triggerGameOver() {
+      status = 'gameover';
+      spawnBurst(snake[0].x, snake[0].y, '#EF4444', 24);
+      eventFeed.textContent = `PANIC :: Exception at score ${score}`;
+      playBeep(150, 'sawtooth', 0.35, 0.1);
+    }
+
+    function render(now) {
+      // Update combo decay bar
+      if (status === 'playing' && combo > 1) {
+        const pct = Math.max(0, Math.min(100, ((comboExpiresAt - now) / COMBO_WINDOW_MS) * 100));
+        comboFill.style.width = `${pct.toFixed(1)}%`;
+      } else if (combo <= 1) {
+        comboFill.style.width = '0%';
+      }
+
+      // Background
       ctx.fillStyle = '#05070B';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Draw Grid Lines (Subtle)
-      ctx.strokeStyle = '#0E1626';
+      // Subtle grid + portal border highlight
+      ctx.strokeStyle = portalMode ? '#1A233A' : '#0E1626';
       ctx.lineWidth = 1;
-      for (let x = 0; x < canvas.width; x += CELL_SIZE) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height);
-        ctx.stroke();
-      }
-      for (let y = 0; y < canvas.height; y += CELL_SIZE) {
-        ctx.beginPath();
-        ctx.moveTo(0, y); ctx.lineTo(canvas.width, y);
-        ctx.stroke();
+      for (let i = 0; i <= GRID_SIZE; i++) {
+        const p = i * CELL_SIZE;
+        ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, canvas.height); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(canvas.width, p); ctx.stroke();
       }
 
-      // Draw Food (Glowing Commit Node)
-      const fx = food.x * CELL_SIZE;
-      const fy = food.y * CELL_SIZE;
-      ctx.shadowBlur = 12;
-      ctx.shadowColor = food.type === 'release' ? '#A855F7' : '#38BDF8';
-      ctx.fillStyle = food.type === 'release' ? '#C084FC' : '#38BDF8';
-      ctx.beginPath();
-      ctx.roundRect(fx + 2, fy + 2, CELL_SIZE - 4, CELL_SIZE - 4, 6);
-      ctx.fill();
+      if (portalMode) {
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(1.5, 1.5, canvas.width - 3, canvas.height - 3);
+      }
 
-      // Inner Pulse
-      ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.arc(fx + CELL_SIZE / 2, fy + CELL_SIZE / 2, 3, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
+      // Pulse factor (0..1)
+      const pulse = 0.5 + 0.5 * Math.sin(now * 0.008);
 
-      // Draw Snake
-      snake.forEach((seg, index) => {
+      // Draw regular food
+      if (food) {
+        const fx = food.x * CELL_SIZE;
+        const fy = food.y * CELL_SIZE;
+        const isRel = food.type === 'release';
+        const glowCol = isRel ? '#A855F7' : '#38BDF8';
+        const fillCol = isRel ? '#C084FC' : '#38BDF8';
+        const pad = 2.5 - pulse * 0.8;
+
+        ctx.shadowBlur = 10 + pulse * 8;
+        ctx.shadowColor = glowCol;
+        ctx.fillStyle = fillCol;
+        drawRoundRect(fx + pad, fy + pad, CELL_SIZE - pad * 2, CELL_SIZE - pad * 2, 6);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(fx + CELL_SIZE / 2, fy + CELL_SIZE / 2, 2.6 + pulse * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw Bonus PR Merge Orb
+      if (bonusOrb) {
+        const bx = bonusOrb.x * CELL_SIZE + CELL_SIZE / 2;
+        const by = bonusOrb.y * CELL_SIZE + CELL_SIZE / 2;
+        const r = 6.5 + pulse * 2;
+        ctx.shadowBlur = 16;
+        ctx.shadowColor = '#FBBF24';
+        ctx.fillStyle = '#FBBF24';
+        ctx.beginPath();
+        ctx.arc(bx, by, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Countdown ring around bonus orb
+        const rem = Math.max(0, (bonusOrb.expiresAt - now) / 7500);
+        ctx.strokeStyle = '#FEF08A';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(bx, by, r + 3, -Math.PI / 2, -Math.PI / 2 + rem * Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Draw Snake (tail to head)
+      for (let i = snake.length - 1; i >= 0; i--) {
+        const seg = snake[i];
         const sx = seg.x * CELL_SIZE;
         const sy = seg.y * CELL_SIZE;
+        const ratio = i / Math.max(1, snake.length - 1);
 
-        if (index === 0) {
-          // Head with Glow
-          ctx.shadowBlur = 10;
+        if (i === 0) {
+          ctx.shadowBlur = 14;
           ctx.shadowColor = '#38BDF8';
           ctx.fillStyle = '#E0F2FE';
-          ctx.beginPath();
-          ctx.roundRect(sx + 1, sy + 1, CELL_SIZE - 2, CELL_SIZE - 2, 6);
+          drawRoundRect(sx + 1, sy + 1, CELL_SIZE - 2, CELL_SIZE - 2, 6);
           ctx.fill();
           ctx.shadowBlur = 0;
 
-          // Head Eyes
-          ctx.fillStyle = '#0369A1';
-          const eyeOffset = 5;
-          ctx.fillRect(sx + eyeOffset, sy + eyeOffset, 3, 3);
-          ctx.fillRect(sx + CELL_SIZE - eyeOffset - 3, sy + eyeOffset, 3, 3);
+          // Directional Cyber Eyes
+          ctx.fillStyle = '#0284C7';
+          const cx = sx + CELL_SIZE / 2;
+          const cy = sy + CELL_SIZE / 2;
+          let e1, e2;
+          if (direction.x === 1) {
+            e1 = [cx + 2, cy - 5]; e2 = [cx + 2, cy + 2];
+          } else if (direction.x === -1) {
+            e1 = [cx - 5, cy - 5]; e2 = [cx - 5, cy + 2];
+          } else if (direction.y === -1) {
+            e1 = [cx - 5, cy - 5]; e2 = [cx + 2, cy - 5];
+          } else {
+            e1 = [cx - 5, cy + 2]; e2 = [cx + 2, cy + 2];
+          }
+          ctx.fillRect(e1[0], e1[1], 3.2, 3.2);
+          ctx.fillRect(e2[0], e2[1], 3.2, 3.2);
         } else {
-          // Body with Gradient Transition
-          const ratio = index / snake.length;
           const r = Math.floor(56 + (168 - 56) * ratio);
           const g = Math.floor(189 + (85 - 189) * ratio);
           const b = Math.floor(248 + (247 - 248) * ratio);
-          ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-          ctx.beginPath();
-          ctx.roundRect(sx + 2, sy + 2, CELL_SIZE - 4, CELL_SIZE - 4, 4);
+          const shrink = ratio * 3.5;
+          const pad = 1.8 + shrink / 2;
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(1 - ratio * 0.25).toFixed(2)})`;
+          drawRoundRect(sx + pad, sy + pad, CELL_SIZE - pad * 2, CELL_SIZE - pad * 2, 5);
           ctx.fill();
         }
-      });
+      }
 
-      // Game Over Screen
-      if (gameOver) {
-        ctx.fillStyle = 'rgba(5, 7, 11, 0.85)';
+      // Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.035;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        ctx.globalAlpha = 1;
+      }
+
+      // Floating Score Popups
+      ctx.font = 'bold 11px Fira Code, monospace';
+      ctx.textAlign = 'center';
+      for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.y -= 0.7;
+        ft.life -= 0.025;
+        if (ft.life <= 0) {
+          floatingTexts.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = ft.life;
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.globalAlpha = 1;
+      }
+
+      // State Overlays
+      if (status === 'ready') {
+        ctx.fillStyle = 'rgba(5, 7, 11, 0.88)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.font = 'bold 26px Orbitron, sans-serif';
-        ctx.fillStyle = '#EF4444';
         ctx.textAlign = 'center';
+        ctx.font = 'bold 22px Orbitron, sans-serif';
+        ctx.fillStyle = '#38BDF8';
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = '#38BDF8';
+        ctx.fillText('SYSTEM STANDBY', canvas.width / 2, canvas.height / 2 - 18);
+        ctx.shadowBlur = 0;
+        ctx.font = '13px Fira Code, monospace';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillText('Press [SPACE] or Arrow / WASD to Deploy', canvas.width / 2, canvas.height / 2 + 16);
+      } else if (status === 'paused') {
+        ctx.fillStyle = 'rgba(5, 7, 11, 0.75)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 24px Orbitron, sans-serif';
+        ctx.fillStyle = '#A855F7';
+        ctx.fillText('EXECUTION PAUSED', canvas.width / 2, canvas.height / 2 - 10);
+        ctx.font = '13px Fira Code, monospace';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillText('Press [P] or Pause to Resume', canvas.width / 2, canvas.height / 2 + 22);
+      } else if (status === 'gameover') {
+        ctx.fillStyle = 'rgba(5, 7, 11, 0.84)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 24px Orbitron, sans-serif';
+        ctx.fillStyle = '#EF4444';
         ctx.shadowBlur = 12;
         ctx.shadowColor = '#EF4444';
-        ctx.fillText('CRITICAL EXCEPTION', canvas.width / 2, canvas.height / 2 - 20);
-
-        ctx.font = '14px Fira Code, monospace';
-        ctx.fillStyle = '#94A3B8';
+        ctx.fillText('CRITICAL EXCEPTION', canvas.width / 2, canvas.height / 2 - 26);
         ctx.shadowBlur = 0;
-        ctx.fillText(`Commits Collected: ${score}`, canvas.width / 2, canvas.height / 2 + 15);
-        ctx.fillText('Press [SPACE] or Restart Button', canvas.width / 2, canvas.height / 2 + 45);
+        ctx.font = '14px Fira Code, monospace';
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillText(`Final Score: ${score}  •  High Score: ${highScore}`, canvas.width / 2, canvas.height / 2 + 10);
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillText('Press [SPACE] or New Run to Retry', canvas.width / 2, canvas.height / 2 + 40);
       }
     }
 
-    function endGame() {
-      gameOver = true;
-      clearInterval(gameLoopId);
-      playBeep(160, 'sawtooth', 0.4);
-      draw();
+    function frameLoop(now) {
+      if (!lastFrameAt) lastFrameAt = now;
+      if (status === 'playing' && now - lastTickAt >= stepIntervalMs) {
+        lastTickAt = now;
+        stepLogic(now);
+      }
+      render(now);
+      requestAnimationFrame(frameLoop);
     }
 
-    // Controls
+    // Keyboard Controls with preventDefault() to stop accidental scrolling
     window.addEventListener('keydown', (e) => {
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      const navKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '];
+      if (navKeys.includes(e.key)) e.preventDefault();
 
       if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
-        if (direction.y === 0) nextDirection = { x: 0, y: -1 };
+        enqueueDirection(0, -1);
       } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
-        if (direction.y === 0) nextDirection = { x: 0, y: 1 };
+        enqueueDirection(0, 1);
       } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
-        if (direction.x === 0) nextDirection = { x: -1, y: 0 };
+        enqueueDirection(-1, 0);
       } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
-        if (direction.x === 0) nextDirection = { x: 1, y: 0 };
-      } else if (e.key === ' ' && gameOver) {
-        initGame();
+        enqueueDirection(1, 0);
+      } else if (e.key === 'p' || e.key === 'P') {
+        togglePause();
+      } else if (e.key === ' ' || e.key === 'Enter') {
+        if (status === 'ready') {
+          status = 'playing';
+          eventFeed.textContent = 'PIPELINE LIVE :: Collecting commits...';
+          lastTickAt = performance.now();
+        } else if (status === 'gameover') {
+          resetBoard(true);
+        } else if (status === 'paused') {
+          togglePause();
+        }
       }
     });
 
-    // Touch D-Pad
-    document.getElementById('dUp').addEventListener('click', () => { if (direction.y === 0) nextDirection = { x: 0, y: -1 }; });
-    document.getElementById('dDown').addEventListener('click', () => { if (direction.y === 0) nextDirection = { x: 0, y: 1 }; });
-    document.getElementById('dLeft').addEventListener('click', () => { if (direction.x === 0) nextDirection = { x: -1, y: 0 }; });
-    document.getElementById('dRight').addEventListener('click', () => { if (direction.x === 0) nextDirection = { x: 1, y: 0 }; });
+    // Touch Swipe Gestures on Canvas
+    let touchStart = null;
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (!touchStart || e.touches.length === 0) return;
+      const dx = e.touches[0].clientX - touchStart.x;
+      const dy = e.touches[0].clientY - touchStart.y;
+      if (Math.abs(dx) < 22 && Math.abs(dy) < 22) return;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        enqueueDirection(dx > 0 ? 1 : -1, 0);
+      } else {
+        enqueueDirection(0, dy > 0 ? 1 : -1);
+      }
+      touchStart = null;
+    }, { passive: true });
+
+    // Mobile D-Pad
+    document.getElementById('dUp').addEventListener('click', () => enqueueDirection(0, -1));
+    document.getElementById('dDown').addEventListener('click', () => enqueueDirection(0, 1));
+    document.getElementById('dLeft').addEventListener('click', () => enqueueDirection(-1, 0));
+    document.getElementById('dRight').addEventListener('click', () => enqueueDirection(1, 0));
+
+    function togglePause() {
+      if (status === 'playing') {
+        status = 'paused';
+        pauseBtn.textContent = 'Resume';
+        eventFeed.textContent = 'EXECUTION PAUSED';
+      } else if (status === 'paused') {
+        status = 'playing';
+        pauseBtn.textContent = 'Pause';
+        lastTickAt = performance.now();
+        eventFeed.textContent = 'PIPELINE RESUMED';
+      }
+    }
+
+    pauseBtn.addEventListener('click', togglePause);
+
+    modeBtn.addEventListener('click', () => {
+      portalMode = !portalMode;
+      modeBtn.textContent = portalMode ? 'Walls: PORTAL' : 'Walls: SOLID';
+    });
 
     soundBtn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
-      soundBtn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+      soundBtn.textContent = soundEnabled ? 'Sound: ON' : 'Sound: OFF';
     });
 
-    restartBtn.addEventListener('click', () => {
-      initGame();
-    });
+    restartBtn.addEventListener('click', () => resetBoard(true));
 
-    // Start on load
-    initGame();
+    resetBoard(false);
+    requestAnimationFrame(frameLoop);
   </script>
 </body>
 </html>

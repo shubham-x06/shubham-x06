@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/header.svg" alt="Shubham Mittal — Distributed Systems & AI Engineer" width="100%" />
+  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/header.svg" alt="Shubham Mittal — Backend, Distributed Systems &amp; Agentic AI Engineer" width="100%" />
 </div>
 
 <br/>
@@ -17,7 +17,7 @@
     <img src="https://img.shields.io/badge/Portfolio-08090C?style=for-the-badge&logo=googlechrome&logoColor=38BDF8&labelColor=08090C" alt="Portfolio" />
   </a>
   <a href="https://www.linkedin.com/in/shubham-mittal-6a8431322/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-08090C?style=for-the-badge&logo=linkedin&logoColor=0A66C2&labelColor=08090C" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-08090C?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzBBNjZDMiI%2BPHBhdGggZD0iTTE5IDNhMiAyIDAgMCAxIDIgMnYxNGEyIDIgMCAwIDEtMiAySDVhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMTRtLS41IDE1LjV2LTUuM2EzLjI2IDMuMjYgMCAwIDAtMy4yNi0zLjI2Yy0uODUgMC0xLjg0LjUyLTIuMjggMS4zdi0xLjExaC0yLjc5djguMzdoMi43OXYtNC45M2MwLS43Ny42Mi0xLjQgMS4zOS0xLjRhMS40IDEuNCAwIDAgMSAxLjQgMS40djQuOTNoMi43NU02Ljg4IDguNTZhMS42OCAxLjY4IDAgMCAwIDEuNjgtMS42OGMwLS45My0uNzUtMS42OS0xLjY4LTEuNjlhMS42OSAxLjY5IDAgMCAwLTEuNjkgMS42OWMwIC45My43NiAxLjY4IDEuNjkgMS42OG0xLjM5IDkuOTR2LTguMzdINS41djguMzdoMi43N3oiLz48L3N2Zz4%3D&labelColor=08090C" alt="LinkedIn" />
   </a>
   <a href="https://leetcode.com/u/FRshubham/" target="_blank">
     <img src="https://img.shields.io/badge/LeetCode_Knight-08090C?style=for-the-badge&logo=leetcode&logoColor=FFA116&labelColor=08090C" alt="LeetCode" />
@@ -33,14 +33,15 @@
 <br/>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" width="100%" />
+  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" alt="Section divider" width="100%" />
 </p>
 
 ## ⚡ Executive Summary
 
-I am a **Backend & Distributed Systems Engineer**, **Competitive Programmer**, and **Agentic AI Developer** pursuing a Bachelor of Technology in Computer Science and Business at the **Indian Institute of Information Technology (IIIT), Lucknow** (*GPA: 9.0*).
+I am a **Backend & Distributed Systems Engineer**, **Competitive Programmer**, and **Agentic AI Developer** pursuing a Bachelor of Technology in Computer Science and Business at the **Indian Institute of Information Technology (IIIT), Lucknow** (_GPA: 9.0_).
 
 My technical work converges at the intersection of **high-throughput distributed computing**, **rigorous algorithmic optimization**, and **deterministic agentic AI architectures**:
+
 - **Distributed & Systems Engineering**: Architecting asynchronous message ingestion pipelines, cache coherency strategies, database partitioning/sharding, and resilient microservices.
 - **Agentic AI & Developer Tooling**: Engineering autonomous multi-agent state machines, custom Model Context Protocol (MCP) servers, and cryptographic SHA-256 audit trails that enforce safety guardrails overriding raw LLM outputs.
 - **Algorithmic Pedigree**: Solved **2,000+ programming problems** across platforms, achieving **LeetCode Knight** (Max: 1967, Top 3.05%), **Codeforces Expert** (Max: 1634), and national hackathon honors.
@@ -49,7 +50,7 @@ My technical work converges at the intersection of **high-throughput distributed
 <br/>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" width="100%" />
+  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" alt="Section divider" width="100%" />
 </p>
 
 ## 🎯 Competitive Programming & Algorithmic Milestones
@@ -60,21 +61,21 @@ My technical work converges at the intersection of **high-throughput distributed
 
 <br/>
 
-| Platform / Contest | Metric / Honor | Details & Context |
-| :--- | :--- | :--- |
-| **LeetCode** | **Knight (1967 Max Rating)** | Ranked in **Top 3.05%** worldwide • **638+** curated algorithm solutions |
-| **Codeforces** | **Expert (1634 Max Rating)** | Peak Division 2 competitor • Handle: [`FRshubham`](https://codeforces.com/profile/FRshubham) |
-| **CodeChef** | **3-Star (1680 Max Rating)** | Global **Rank 140** in Starters 170D • Active Div 2 contestant |
-| **Problem Solving** | **2,000+ Problems** | Extensive mastery in Graphs, Dynamic Programming, Trees, and Number Theory |
-| **Goldman Sachs India Hackathon 2026** | **Top 10% Nationwide** | Secured Top 10% rank nationwide in the premier CS Track |
-| **HackVega 2.0** | **Finalist** | National-level algorithmic hackathon finalist |
-| **SpeedForces (IIIT Lucknow)** | **2nd Position** | Institute-level competitive coding marathon runner-up |
-| **Hackofiesta 6.1** | **Best Idea Winner** | Flagship annual hackathon winner for distributed architecture |
+| Platform / Contest                     | Metric / Honor               | Details & Context                                                                            |
+| :------------------------------------- | :--------------------------- | :------------------------------------------------------------------------------------------- |
+| **LeetCode**                           | **Knight (1967 Max Rating)** | Ranked in **Top 3.05%** worldwide • **638+** solved • [`FRshubham`](https://leetcode.com/u/FRshubham/) |
+| **Codeforces**                         | **Expert (1634 Max Rating)** | Peak Division 2 competitor • Handle: [`FRshubham`](https://codeforces.com/profile/FRshubham) |
+| **CodeChef**                           | **3-Star (1680 Max Rating)** | Global **Rank 140** in Starters 170D • Active Div 2 contestant                               |
+| **Problem Solving**                    | **2,000+ Problems**          | Extensive mastery in Graphs, Dynamic Programming, Trees, and Number Theory                   |
+| **Goldman Sachs India Hackathon 2026** | **Top 10% Nationwide**       | Secured Top 10% rank nationwide in the premier CS Track                                      |
+| **HackVega 2.0**                       | **Finalist**                 | National-level algorithmic hackathon finalist                                                |
+| **SpeedForces (IIIT Lucknow)**         | **2nd Position**             | Institute-level competitive coding marathon runner-up                                        |
+| **Hackofiesta 6.1**                    | **Best Idea Winner**         | Flagship annual hackathon winner at IIIT Lucknow                                             |
 
 <br/>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" width="100%" />
+  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" alt="Section divider" width="100%" />
 </p>
 
 ## 🛠️ Technical Arsenal
@@ -82,6 +83,7 @@ My technical work converges at the intersection of **high-throughput distributed
 <div align="center">
 
 ### Core Programming Languages
+
 ![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
@@ -92,6 +94,7 @@ My technical work converges at the intersection of **high-throughput distributed
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
 
 ### Distributed Systems & Backend Architecture
+
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
@@ -101,19 +104,22 @@ My technical work converges at the intersection of **high-throughput distributed
 ![REST APIs](https://img.shields.io/badge/REST_APIs-005571?style=for-the-badge&logo=postman&logoColor=white)
 
 ### Databases & Persistence
+
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=python&logoColor=white)
 
 ### Agentic AI & Developer Tooling
+
 ![Model Context Protocol](https://img.shields.io/badge/MCP-Protocol-6366F1?style=for-the-badge&logo=anthropic&logoColor=white)
 ![MCP Servers](https://img.shields.io/badge/Custom_MCP_Servers-4F46E5?style=for-the-badge&logo=serverfault&logoColor=white)
 ![Groq LLaMA-3](https://img.shields.io/badge/Groq_LLaMA--3-F55036?style=for-the-badge&logo=meta&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge&logo=openai&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZmZmZiI%2BPHBhdGggZD0iTTEyIDJhMiAyIDAgMCAxIDIgMmMwIC43NC0uNCAxLjM5LTEgMS43M1Y3aDFhNyA3IDAgMCAxIDcgN2gxYTEgMSAwIDAgMSAxIDF2M2ExIDEgMCAwIDEtMSAxaC0xdjFhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJ2LTFIMmExIDEgMCAwIDEtMS0xdi0zYTEgMSAwIDAgMSAxLTFoMWE3IDcgMCAwIDEgNy03aDFWNS43M2MtLjYtLjM0LTEtLjk5LTEtMS43M2EyIDIgMCAwIDEgMi0yTTcuNSAxM0ExLjUgMS41IDAgMCAwIDYgMTQuNSAxLjUgMS41IDAgMCAwIDcuNSAxNiAxLjUgMS41IDAgMCAwIDkgMTQuNSAxLjUgMS41IDAgMCAwIDcuNSAxM205IDBhMS41IDEuNSAwIDAgMC0xLjUgMS41IDEuNSAxLjUgMCAwIDAgMS41IDEuNSAxLjUgMS41IDAgMCAwIDEuNS0xLjUgMS41IDEuNSAwIDAgMC0xLjUtMS41TTkgMTh2MWg2di0xSDl6Ii8%2BPC9zdmc%2B)
 ![Gemini](https://img.shields.io/badge/Google_Gemini-8E75C2?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![RAG Pipelines](https://img.shields.io/badge/RAG_Pipelines-0284C7?style=for-the-badge&logo=databricks&logoColor=white)
 
 ### Cloud, Infrastructure & DevOps
+
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Docker Compose](https://img.shields.io/badge/Docker_Compose-1572B6?style=for-the-badge&logo=docker&logoColor=white)
 ![Google Cloud Platform](https://img.shields.io/badge/GCP-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)
@@ -128,7 +134,7 @@ My technical work converges at the intersection of **high-throughput distributed
 <br/>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" width="100%" />
+  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" alt="Section divider" width="100%" />
 </p>
 
 ## 🚀 Featured Engineering Projects
@@ -149,7 +155,7 @@ My technical work converges at the intersection of **high-throughput distributed
         <code>Python</code> • <code>FastAPI</code> • <code>Next.js</code> • <code>Groq LLaMA-3</code> • <code>scikit-learn</code> • <code>Razorpay API</code>
       </p>
       <p>
-        <a href="https://github.com/shubham-x06/RecoveryPilot"><b>📦 View Repository</b></a> • 
+        <a href="https://github.com/shubham-x06/RecoveryPilot"><b>📦 View Repository</b></a> •
         <a href="https://recovery-pilot-six.vercel.app"><b>🌐 Live Application</b></a>
       </p>
     </td>
@@ -166,7 +172,7 @@ My technical work converges at the intersection of **high-throughput distributed
         <code>TypeScript</code> • <code>React</code> • <code>Node.js</code> • <code>Express</code> • <code>MongoDB</code> • <code>Groq</code> • <code>Chrome MV3</code>
       </p>
       <p>
-        <a href="https://github.com/shubham-x06/leetcode_ai_extension"><b>📦 View Repository</b></a> • 
+        <a href="https://github.com/shubham-x06/leetcode_ai_extension"><b>📦 View Repository</b></a> •
         <a href="https://leetcode-ai-extension-gold.vercel.app"><b>🌐 Live Application</b></a>
       </p>
     </td>
@@ -185,22 +191,22 @@ My technical work converges at the intersection of **high-throughput distributed
         <code>Java</code> • <code>Spring Boot</code> • <code>Groq LLaMA-3</code> • <code>Docker Compose</code> • <code>Picocli</code> • <code>NPM</code>
       </p>
       <p>
-        <a href="https://github.com/shubham-x06/custom-logger"><b>📦 View Repository</b></a> • 
-        <a href="https://custom-logger.onrender.com"><b>🌐 Live Application</b></a> • 
+        <a href="https://github.com/shubham-x06/custom-logger"><b>📦 View Repository</b></a> •
+        <a href="https://custom-logger.onrender.com"><b>🌐 Live Application</b></a> •
         <a href="https://www.npmjs.com/package/@shubhammittal/custom-logger-client"><b>📦 NPM Package</b></a>
       </p>
     </td>
     <td width="50%" valign="top">
       <h3>🔍 Business Entity Resolution Engine</h3>
-      <p><b>High-Dimensional Machine Learning Pipeline for Enterprise Record Deduplication</b></p>
+      <p><b>Multi-Source ML Record Linkage &amp; Blocking Pipeline for 24M+ Enterprise Records</b></p>
       <ul>
-        <li>Built an entity resolution and disambiguation engine processing heterogeneous business enterprise datasets.</li>
-        <li>Implemented multi-pass blocking heuristics and probabilistic record linkage algorithms (Levenshtein, Jaro-Winkler) to scale pairwise comparisons.</li>
-        <li>Trained supervised classification models to evaluate match confidence scores with calibrated precision-recall thresholds.</li>
-        <li>Containerized data processing workflows with reproducible environment configurations.</li>
+        <li>Engineered an O(N) multi-signal candidate blocking pipeline combining <b>country partitioning</b>, <b>MinHash LSH</b>, frequency-pruned inverted indices, and compound <code>(name_prefix_3, address_token)</code> keys.</li>
+        <li>Built streaming vectorized pairwise feature computation with <b>RapidFuzz</b> (Jaro-Winkler, Levenshtein) and <b>TF-IDF cosine similarity</b> with explicit missing-address sentinel handling.</li>
+        <li>Trained a balanced <b>LightGBM</b> classifier calibrated for <b>macro F<sub>0.5</sub></b> (<code>0.6365</code> at threshold <code>0.98</code>) across US, India, and zero-shot France test records.</li>
+        <li>Packaged reproducible training and inference pipelines with <b>Docker</b> and automated <code>pytest</code> suites.</li>
       </ul>
       <p>
-        <code>Python</code> • <code>scikit-learn</code> • <code>Pandas</code> • <code>Record Linkage</code> • <code>Docker</code>
+        <code>Python</code> • <code>LightGBM</code> • <code>RapidFuzz</code> • <code>MinHash LSH</code> • <code>scikit-learn</code> • <code>Docker</code>
       </p>
       <p>
         <a href="https://github.com/shubham-x06/business-entity-resolution"><b>📦 View Repository</b></a>
@@ -211,116 +217,94 @@ My technical work converges at the intersection of **high-throughput distributed
 
 <br/>
 
+### 🌐 Open Source Contributions (56+ Merged PRs)
+
+| Organization / Repository | Stack | Focus &amp; Contributions |
+| :--- | :--- | :--- |
+| **[OneBusAway / sidecar](https://github.com/OneBusAway/sidecar)** | `Go` • `SQLite` | Import validation, structured error reporting (`LogValuer`), admin bounds, and rate-limiter safety |
+| **[OneBusAway / onebusaway-ios](https://github.com/OneBusAway/onebusaway-ios)** | `Swift` • `UIKit` | Map search UX, state restoration edge cases, region geometry fixes, and alert sequencing |
+| **[OneBusAway / wayfinder](https://github.com/OneBusAway/wayfinder)** | `SvelteKit` • `JS` | External survey URL validation and frontend reliability hardening |
+| **[Kiwix / kiwix-apple](https://github.com/kiwix/kiwix-apple)** | `Swift` • `iOS/macOS` | Open-source offline knowledge reader contributions |
+| **[P4Lang / PI](https://github.com/p4lang/PI)** | `C++` | P4Runtime server framework contributions |
+
+<br/>
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" width="100%" />
+  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" alt="Section divider" width="100%" />
 </p>
 
-## 📊 GitHub Analytics & Repository Metrics
+## 📊 GitHub Analytics & Repository Telemetry
 
 <div align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <img src="https://github-readme-stats.vercel.app/api?username=shubham-x06&show_icons=true&theme=tokyonight&hide_border=false&border_color=1E293B&bg_color=08090C&title_color=38BDF8&icon_color=A855F7&text_color=94A3B8" alt="GitHub Statistics" height="175" />
-      </td>
-      <td align="center">
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=shubham-x06&layout=compact&theme=tokyonight&hide_border=false&border_color=1E293B&bg_color=08090C&title_color=38BDF8&text_color=94A3B8" alt="Top Languages" height="175" />
-      </td>
-    </tr>
-  </table>
-  <br/>
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=shubham-x06&theme=tokyonight&hide_border=false&border_color=1E293B&background=08090C&ring=38BDF8&fire=38BDF8&currStreakLabel=38BDF8" alt="GitHub Streak Stats" width="85%" />
+  <p align="center">
+    <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/github-stats-card.svg" alt="GitHub Engineering Telemetry" width="49%" />
+    <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/top-langs-card.svg" alt="Most Used Languages" width="49%" />
+  </p>
+  <p align="center">
+    <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/streak-card.svg" alt="GitHub Activity Cadence &amp; Streaks" width="100%" />
+  </p>
 </div>
 
 <br/>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" width="100%" />
+  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" alt="Section divider" width="100%" />
 </p>
 
 ## 🕹️ Algorithmic Contribution Arcade & 3D Skyline Matrix
 
 <div align="center">
   <a href="https://shubham-x06.github.io/shubham-x06/" target="_blank">
-    <img src="https://img.shields.io/badge/🎮_PLAY_CYBER_SNAKE-LIVE_IN_BROWSER-38BDF8?style=for-the-badge&logo=gamepad&logoColor=06080F&labelColor=08090C" alt="Play Cyber Snake Live" />
+    <img src="https://img.shields.io/badge/PLAY_CYBER_SNAKE-LIVE_ARCADE_v3.0-38BDF8?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzM4QkRGOCI%2BPHBhdGggZD0iTTcgNmgxMGE1IDUgMCAwIDEgNSA1djJhNSA1IDAgMCAxLTUgNWgtMS4yYTIgMiAwIDAgMS0xLjYtLjhsLS45LTEuMmgtMi42bC0uOSAxLjJhMiAyIDAgMCAxLTEuNi44SDdhNSA1IDAgMCAxLTUtNXYtMmE1IDUgMCAwIDEgNS01em0wIDR2Mkg1djJoMnYyaDJ2LTJoMnYtMkg5di0ySDd6bTkuNSAxYTEuMiAxLjIgMCAxIDAgMCAyLjQgMS4yIDEuMiAwIDAgMCAwLTIuNHptMi41IDIuNWExLjIgMS4yIDAgMSAwIDAgMi40IDEuMiAxLjIgMCAwIDAgMC0yLjR6Ii8%2BPC9zdmc%2B&labelColor=08090C" alt="Play Cyber Snake Live Arcade" />
   </a>
   <a href="https://shubham-x06.github.io/shubham-x06/" target="_blank">
-    <img src="https://img.shields.io/badge/HIGH_SCORE-2000+_COMMITS-A855F7?style=for-the-badge&logo=target&logoColor=white&labelColor=08090C" alt="High Score" />
+    <img src="https://img.shields.io/badge/INTERACTIVE_MODE-COMBOS_%2B_PORTAL_WALLS-A855F7?style=for-the-badge&logo=githubpages&logoColor=white&labelColor=08090C" alt="Interactive Arcade Mode" />
   </a>
 </div>
 
 <br/>
 
-<table>
-  <tr>
-    <td align="center">
-      <div align="center">
-        <code><b>[ ARCADE MODE // NEON CYBERPUNK SNAKE EATER ]</b></code><br/>
-        <sub><i>Electric Cyan Serpent consuming daily distributed systems commits &amp; algorithmic nodes</i></sub>
-      </div>
-      <br/>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/github-contribution-grid-snake-dark.svg">
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/github-contribution-grid-snake.svg">
-        <img alt="GitHub Cyberpunk Snake Animation" src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/github-contribution-grid-snake-dark.svg" width="100%" />
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <div align="center">
-        <code><b>[ 3D ISOMETRIC SKYLINE // COMMIT LANDSCAPE ]</b></code><br/>
-        <sub><i>Isometric skyscraper heights proportional to daily engineering throughput &amp; commits</i></sub>
-      </div>
-      <br/>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/profile-3d-contrib/profile-night-view.svg">
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/profile-3d-contrib/profile-green-animate.svg">
-        <img alt="GitHub 3D Contribution Skyline" src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/profile-3d-contrib/profile-night-view.svg" width="100%" />
-      </picture>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/github-contribution-grid-snake.svg" />
+    <img alt="GitHub Cyberpunk Snake Animation" src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  </picture>
+</p>
 
 <br/>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/skyline-3d-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/skyline-3d-light.svg" />
+    <img alt="GitHub 3D Isometric Contribution Skyline" src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/output/skyline-3d-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<br/>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" alt="Section divider" width="100%" />
 </p>
 
 ## 💼 Leadership & Community Engagements
 
-- **Overall Lead — Google Developer Groups (GDG), IIIT Lucknow** *(June 2026 – Present)*  
+- **Overall Lead — Google Developer Groups (GDG), IIIT Lucknow** _(June 2026 – Present)_  
   Directing developer initiatives, orchestrating large-scale hackathons, technical conferences, and hands-on workshops on Agentic AI, Cloud Architecture, and Distributed Systems for the engineering student community.
-  
-- **Coordinator, Competitive Programming Wing — Axios, IIIT Lucknow** *(Oct 2025 – Present)*  
+- **Coordinator, Competitive Programming Wing — Axios, IIIT Lucknow** _(Oct 2025 – Present)_  
   Mentoring collegiate programmers in algorithmic problem solving, leading weekly contest debriefs, and curating competitive programming problemsets for campus and national contests.
 
 <br/>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" width="100%" />
+  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/divider.svg" alt="Section divider" width="100%" />
 </p>
 
 ## 📬 Connect & Collaborate
 
 <div align="center">
-
-```
-  ┌────────────────────────────────────────────────────────────────────────┐
-  │                                                                        │
-  │   💬 Open for: Distributed Systems, High-Performance Backends,        │
-  │                Agentic AI & Engineering Leadership Opportunities       │
-  │                                                                        │
-  │   🌐 Portfolio:  https://shubham-mittal.vercel.app/                    │
-  │   💼 LinkedIn:   https://www.linkedin.com/in/shubham-mittal-6a8431322/ │
-  │   📧 Email:      shubhammittal0610@proton.me                           │
-  │   ⚡ LeetCode:   https://leetcode.com/u/FRshubham/                     │
-  │   🏆 Codeforces: https://codeforces.com/profile/FRshubham              │
-  │                                                                        │
-  └────────────────────────────────────────────────────────────────────────┘
-```
-
+  <img src="https://raw.githubusercontent.com/shubham-x06/shubham-x06/main/assets/connect_card.svg" alt="Connect with Shubham Mittal" width="100%" />
 </div>
 
 <br/>
