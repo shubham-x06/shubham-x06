@@ -1,15 +1,15 @@
-<svg width="920" height="18" viewBox="0 0 920 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="920" height="20" viewBox="0 0 920 20" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.05" />
-      <stop offset="25%" stop-color="#38BDF8" stop-opacity="0.75" />
-      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.95" />
-      <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.75" />
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.05" />
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.08" />
+      <stop offset="15%" stop-color="#38BDF8" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="1" />
+      <stop offset="85%" stop-color="#38BDF8" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.08" />
     </linearGradient>
   </defs>
-  <line x1="16" y1="9" x2="904" y2="9" stroke="url(#divGrad)" stroke-width="2" stroke-linecap="round" />
-  <circle cx="460" cy="9" r="4" fill="#07090E" stroke="#A855F7" stroke-width="2" />
-  <circle cx="240" cy="9" r="2.2" fill="#38BDF8" fill-opacity="0.8" />
-  <circle cx="680" cy="9" r="2.2" fill="#38BDF8" fill-opacity="0.8" />
+  <line x1="12" y1="10" x2="908" y2="10" stroke="url(#divGrad)" stroke-width="2.5" stroke-linecap="round" />
+  <rect x="454" y="4" width="12" height="12" rx="3" transform="rotate(45 460 10)" fill="#07090E" stroke="#A855F7" stroke-width="2" />
+  <circle cx="220" cy="10" r="2.8" fill="#38BDF8" />
+  <circle cx="700" cy="10" r="2.8" fill="#38BDF8" />
 </svg>

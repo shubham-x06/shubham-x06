@@ -117,10 +117,12 @@ def fetch_github_data(owner: str, token: Optional[str]) -> dict:
             }
           }
         }
-        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+        repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC) {
           totalCount
           nodes {
             name
+            isFork
+            parent { nameWithOwner }
             stargazerCount
             forkCount
             languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
@@ -142,8 +144,14 @@ def fetch_github_data(owner: str, token: Optional[str]) -> dict:
     cc = user["contributionsCollection"]
     cal = cc["contributionCalendar"]
 
-    # Language bytes and repo stats from owned non-fork public repos
-    own_repos = user["repositories"]["nodes"] or []
+    all_owner_repos = user["repositories"]["nodes"] or []
+    own_repos = [r for r in all_owner_repos if not r.get("isFork")]
+    fork_parents = sorted({
+        r["parent"]["nameWithOwner"]
+        for r in all_owner_repos
+        if r.get("isFork") and r.get("parent") and r["parent"].get("nameWithOwner")
+    })
+
     lang_bytes: Counter = Counter()
     total_stars = 0
     total_forks = 0
@@ -157,77 +165,122 @@ def fetch_github_data(owner: str, token: Optional[str]) -> dict:
             if edge["node"].get("color") and lname not in LANG_COLORS:
                 LANG_COLORS[lname] = edge["node"]["color"]
 
-    # Count all public repos (including forks)
-    all_repos = safe_get(f"https://api.github.com/users/{owner}/repos?per_page=100&type=owner", token) or []
-    total_public_repos = len(all_repos) if isinstance(all_repos, list) else len(own_repos)
+    total_public_repos = len(all_owner_repos)
 
-    # Search API for accurate PRs, merged PRs, issues, and public commits
-    pr_all = safe_get(f"https://api.github.com/search/issues?q=author:{owner}+type:pr&per_page=100", token) or {}
-    pr_merged = safe_get(f"https://api.github.com/search/issues?q=author:{owner}+type:pr+is:merged&per_page=1", token) or {}
-    issues_all = safe_get(f"https://api.github.com/search/issues?q=author:{owner}+type:issue&per_page=100", token) or {}
+    # Search API (works when profile activity is public or caller has user scope)
+    pr_all = safe_get(f"https://api.github.com/search/issues?q=author:{owner}+type:pr&per_page=100", token)
+    pr_merged = safe_get(f"https://api.github.com/search/issues?q=author:{owner}+type:pr+is:merged&per_page=1", token)
+    issues_all = safe_get(f"https://api.github.com/search/issues?q=author:{owner}+type:issue&per_page=100", token)
     commits_search = safe_get(
         f"https://api.github.com/search/commits?q=author:{owner}&per_page=1",
         token,
         extra_headers={"Accept": "application/vnd.github.cloak-preview+json"},
-    ) or {}
+    )
 
-    total_prs = int(pr_all.get("total_count", cc["totalPullRequestContributions"]) or 0)
-    merged_prs = int(pr_merged.get("total_count", 0) or 0)
-    total_issues = int(issues_all.get("total_count", cc["totalIssueContributions"]) or 0)
-    public_commits = int(commits_search.get("total_count", cc["totalCommitContributions"]) or 0)
-
-    # Unique external OSS repos contributed to via PRs/issues
+    today = dt.datetime.now(dt.timezone.utc).date()
+    cutoff = (today - dt.timedelta(days=375)).isoformat()
+    date_counts: Dict[str, int] = {}
+    seen_commit_shas = set()
+    seen_issue_urls = set()
     ext_repos = set()
-    for item in (pr_all.get("items") or []) + (issues_all.get("items") or []):
-        repo_url = item.get("repository_url", "")
-        if repo_url:
-            parts = repo_url.split("/repos/")[-1]
-            if not parts.startswith(f"{owner}/"):
-                ext_repos.add(parts)
+
+    total_prs = 0
+    merged_prs = 0
+    total_issues = 0
+    public_commits = 0
+
+    if pr_all and issues_all and commits_search:
+        total_prs = int(pr_all.get("total_count", 0) or 0)
+        merged_prs = int((pr_merged or {}).get("total_count", 0) or 0)
+        total_issues = int(issues_all.get("total_count", 0) or 0)
+        public_commits = int(commits_search.get("total_count", 0) or 0)
+
+        for item in (pr_all.get("items") or []) + (issues_all.get("items") or []):
+            repo_url = item.get("repository_url", "")
+            if repo_url:
+                parts = repo_url.split("/repos/")[-1]
+                if not parts.startswith(f"{owner}/"):
+                    ext_repos.add(parts)
+            d = (item.get("created_at") or "")[:10]
+            url = item.get("html_url") or str(item.get("id"))
+            if url not in seen_issue_urls and d >= cutoff:
+                seen_issue_urls.add(url)
+                date_counts[d] = date_counts.get(d, 0) + 1
+    else:
+        # Fallback for repo-scoped GITHUB_TOKEN when user's profile activity is private:
+        # Query parent repos of all forks via repo-level endpoints (unaffected by search 422!)
+        for parent in fork_parents:
+            page = 1
+            while page <= 3:
+                items = safe_get(f"https://api.github.com/repos/{parent}/issues?creator={owner}&state=all&per_page=100&page={page}", token)
+                if not isinstance(items, list) or not items:
+                    break
+                for it in items:
+                    u = it.get("html_url") or str(it.get("id"))
+                    if u in seen_issue_urls:
+                        continue
+                    seen_issue_urls.add(u)
+                    d = (it.get("created_at") or "")[:10]
+                    if d >= cutoff:
+                        date_counts[d] = date_counts.get(d, 0) + 1
+                    if "pull_request" in it:
+                        total_prs += 1
+                        ext_repos.add(parent)
+                        if (it.get("pull_request") or {}).get("merged_at"):
+                            merged_prs += 1
+                    else:
+                        total_issues += 1
+                        ext_repos.add(parent)
+                if len(items) < 100:
+                    break
+                page += 1
+
+            # Also count commits authored by owner in upstream parent repo
+            c_page = 1
+            while c_page <= 2:
+                commits = safe_get(f"https://api.github.com/repos/{parent}/commits?author={owner}&per_page=100&page={c_page}", token)
+                if not isinstance(commits, list) or not commits:
+                    break
+                for c in commits:
+                    sha = c.get("sha")
+                    if sha and sha not in seen_commit_shas:
+                        seen_commit_shas.add(sha)
+                        public_commits += 1
+                        cdate = (((c.get("commit") or {}).get("author") or {}).get("date") or "")[:10]
+                        if cdate >= cutoff:
+                            date_counts[cdate] = date_counts.get(cdate, 0) + 1
+                if len(commits) < 100:
+                    break
+                c_page += 1
+
+    # Always scan owned non-fork repos' commits (deduped by SHA)
+    for r in own_repos:
+        rname = r["name"]
+        commits = safe_get(f"https://api.github.com/repos/{owner}/{rname}/commits?per_page=100", token)
+        if isinstance(commits, list):
+            for c in commits:
+                sha = c.get("sha")
+                author_login = (c.get("author") or {}).get("login")
+                author_name = ((c.get("commit") or {}).get("author") or {}).get("name", "")
+                cdate = (((c.get("commit") or {}).get("author") or {}).get("date") or "")[:10]
+                if author_login == owner or "shubham" in author_name.lower():
+                    if sha and sha not in seen_commit_shas:
+                        seen_commit_shas.add(sha)
+                        public_commits += 1
+                        if cdate >= cutoff:
+                            date_counts[cdate] = date_counts.get(cdate, 0) + 1
 
     # Build 53-week x 7-day grid
-    today = dt.datetime.now(dt.timezone.utc).date()
     cal_total = int(cal["totalContributions"] or 0)
     is_private_activity = cal_total == 0
 
-    date_counts: Dict[str, int] = {}
     if not is_private_activity:
+        date_counts = {}
         for w in cal["weeks"]:
             for d in w["contributionDays"]:
                 date_counts[d["date"]] = int(d["contributionCount"])
         grid_mode = "contribution"
     else:
-        # Build real public activity timeline from owned repos' commits + public PRs + public issues
-        cutoff = (today - dt.timedelta(days=375)).isoformat()
-        for r in own_repos:
-            rname = r["name"]
-            commits = safe_get(f"https://api.github.com/repos/{owner}/{rname}/commits?per_page=100", token)
-            if isinstance(commits, list):
-                for c in commits:
-                    author_login = (c.get("author") or {}).get("login")
-                    author_name = ((c.get("commit") or {}).get("author") or {}).get("name", "")
-                    cdate = (((c.get("commit") or {}).get("author") or {}).get("date") or "")[:10]
-                    if cdate >= cutoff and (author_login == owner or "shubham" in author_name.lower()):
-                        date_counts[cdate] = date_counts.get(cdate, 0) + 1
-
-        # Add PRs (paginated up to 2 pages)
-        for page in (1, 2):
-            page_res = pr_all if page == 1 else safe_get(
-                f"https://api.github.com/search/issues?q=author:{owner}+type:pr&per_page=100&page={page}", token
-            )
-            if not page_res or not page_res.get("items"):
-                break
-            for it in page_res["items"]:
-                d = (it.get("created_at") or "")[:10]
-                if d >= cutoff:
-                    date_counts[d] = date_counts.get(d, 0) + 1
-
-        # Add issues
-        for it in issues_all.get("items") or []:
-            d = (it.get("created_at") or "")[:10]
-            if d >= cutoff:
-                date_counts[d] = date_counts.get(d, 0) + 1
-
         grid_mode = "public_events"
 
     # Build exact 53-week Sunday-start grid ending on `today`
