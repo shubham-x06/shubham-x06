@@ -1,0 +1,36 @@
+<svg width="450" height="220" viewBox="0 0 450 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lgBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080B14" />
+      <stop offset="100%" stop-color="#04060A" />
+    </linearGradient>
+    <linearGradient id="lgAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+    <clipPath id="barClip">
+      <rect x="0" y="0" width="406" height="10" rx="5" />
+    </clipPath>
+  </defs>
+  <style>
+    .hdr { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; font-weight: 700; fill: #38BDF8; letter-spacing: 0.4px; }
+    .lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; font-weight: 500; fill: #CBD5E1; }
+    .val { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #94A3B8; }
+    .sub { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 10px; fill: #64748B; }
+  </style>
+  <rect x="1.5" y="1.5" width="447" height="217" rx="12" fill="url(#lgBg)" stroke="#1E293B" stroke-width="1.5" />
+  <rect x="20" y="18" width="4" height="16" rx="2" fill="url(#lgAccent)" />
+  <text x="32" y="31" class="hdr">MOST USED LANGUAGES</text>
+  <text x="430" y="31" class="sub" text-anchor="end">1,248 KB CODE</text>
+
+  <!-- Stacked Language Bar -->
+  <g transform="translate(22, 56)" clip-path="url(#barClip)">
+    <rect x="0" y="0" width="406" height="10" fill="#1E293B" />
+    <rect x="0.00" y="0" width="178.26" height="10" fill="#3572A5" /><rect x="178.26" y="0" width="160.95" height="10" fill="#3178C6" /><rect x="339.21" y="0" width="19.65" height="10" fill="#E34C26" /><rect x="358.86" y="0" width="15.98" height="10" fill="#F1E05A" /><rect x="374.84" y="0" width="15.34" height="10" fill="#B07219" /><rect x="390.19" y="0" width="11.48" height="10" fill="#663399" /><rect x="401.66" y="0" width="4.34" height="10" fill="#64748B" />
+  </g>
+
+  <!-- Legend Grid -->
+  <g transform="translate(22, 98)"><circle cx="5" cy="-4" r="4.5" fill="#3572A5" /><text x="16" y="0" class="lbl">Python</text><text x="192" y="0" class="val" text-anchor="end">43.9%</text></g><g transform="translate(232, 98)"><circle cx="5" cy="-4" r="4.5" fill="#3178C6" /><text x="16" y="0" class="lbl">TypeScript</text><text x="192" y="0" class="val" text-anchor="end">39.6%</text></g><g transform="translate(22, 122)"><circle cx="5" cy="-4" r="4.5" fill="#E34C26" /><text x="16" y="0" class="lbl">HTML</text><text x="192" y="0" class="val" text-anchor="end">4.8%</text></g><g transform="translate(232, 122)"><circle cx="5" cy="-4" r="4.5" fill="#F1E05A" /><text x="16" y="0" class="lbl">JavaScript</text><text x="192" y="0" class="val" text-anchor="end">3.9%</text></g><g transform="translate(22, 146)"><circle cx="5" cy="-4" r="4.5" fill="#B07219" /><text x="16" y="0" class="lbl">Java</text><text x="192" y="0" class="val" text-anchor="end">3.8%</text></g><g transform="translate(232, 146)"><circle cx="5" cy="-4" r="4.5" fill="#663399" /><text x="16" y="0" class="lbl">CSS</text><text x="192" y="0" class="val" text-anchor="end">2.8%</text></g><g transform="translate(22, 170)"><circle cx="5" cy="-4" r="4.5" fill="#64748B" /><text x="16" y="0" class="lbl">Other</text><text x="192" y="0" class="val" text-anchor="end">1.1%</text></g>
+
+  <text x="22" y="204" class="sub">AGGREGATED ACROSS 8 ORIGINAL REPOSITORIES</text>
+</svg>

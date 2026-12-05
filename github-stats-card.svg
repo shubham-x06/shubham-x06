@@ -1,0 +1,67 @@
+<svg width="450" height="220" viewBox="0 0 450 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="stBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080B14" />
+      <stop offset="100%" stop-color="#04060A" />
+    </linearGradient>
+    <linearGradient id="stAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+  </defs>
+  <style>
+    .hdr { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; font-weight: 700; fill: #38BDF8; letter-spacing: 0.4px; }
+    .lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 500; fill: #CBD5E1; }
+    .val { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 13px; font-weight: 700; fill: #F8FAFC; }
+    .sub { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 10px; fill: #64748B; }
+    .grade { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 24px; font-weight: 800; fill: #F8FAFC; }
+  </style>
+  <rect x="1.5" y="1.5" width="447" height="217" rx="12" fill="url(#stBg)" stroke="#1E293B" stroke-width="1.5" />
+  <rect x="20" y="18" width="4" height="16" rx="2" fill="url(#stAccent)" />
+  <text x="32" y="31" class="hdr">GITHUB ENGINEERING TELEMETRY</text>
+  <text x="430" y="31" class="sub" text-anchor="end">@shubham-x06</text>
+
+  <!-- Left Metrics Rows -->
+  <g transform="translate(22, 58)">
+    <!-- Row 1: Public Commits -->
+    <circle cx="6" cy="8" r="3.5" fill="#38BDF8" />
+    <text x="18" y="12" class="lbl">Public Commits</text>
+    <text x="275" y="12" class="val" text-anchor="end">248+</text>
+
+    <!-- Row 2: Pull Requests -->
+    <circle cx="6" cy="36" r="3.5" fill="#A855F7" />
+    <text x="18" y="40" class="lbl">Pull Requests (Merged)</text>
+    <text x="275" y="40" class="val" text-anchor="end">93 (79)</text>
+
+    <!-- Row 3: Issues Opened -->
+    <circle cx="6" cy="64" r="3.5" fill="#10B981" />
+    <text x="18" y="68" class="lbl">Issues Tracked</text>
+    <text x="275" y="68" class="val" text-anchor="end">83</text>
+
+    <!-- Row 4: Repositories -->
+    <circle cx="6" cy="92" r="3.5" fill="#F59E0B" />
+    <text x="18" y="96" class="lbl">Owned / Total Repos</text>
+    <text x="275" y="96" class="val" text-anchor="end">8 / 25</text>
+
+    <!-- Row 5: OSS Contributions -->
+    <circle cx="6" cy="120" r="3.5" fill="#EC4899" />
+    <text x="18" y="124" class="lbl">OSS Repos Contributed</text>
+    <text x="275" y="124" class="val" text-anchor="end">15</text>
+  </g>
+
+  <!-- Right Rank Ring -->
+  <g transform="translate(368, 118)">
+    <circle cx="0" cy="0" r="42" stroke="#1E293B" stroke-width="7" fill="#0B1120" />
+    <circle cx="0" cy="0" r="42" stroke="url(#ringGrad)" stroke-width="7" fill="none"
+            stroke-linecap="round" stroke-dasharray="258.62 5.28"
+            transform="rotate(-90)" />
+    <text x="0" y="6" class="grade" text-anchor="middle">S+</text>
+    <text x="0" y="22" class="sub" text-anchor="middle" fill="#38BDF8">OSS ACTIVE</text>
+  </g>
+
+  <text x="22" y="204" class="sub">LIVE API SNAPSHOT • Dec 5 • VERIFIED PUBLIC DATA</text>
+</svg>
