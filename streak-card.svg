@@ -1,0 +1,49 @@
+<svg width="920" height="156" viewBox="0 0 920 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080B14" />
+      <stop offset="100%" stop-color="#04060A" />
+    </linearGradient>
+    <linearGradient id="skRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+  </defs>
+  <style>
+    .hdr { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: #64748B; letter-spacing: 0.8px; }
+    .num { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 28px; font-weight: 800; fill: #F8FAFC; }
+    .lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 600; fill: #94A3B8; }
+    .sub { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 11px; fill: #64748B; }
+  </style>
+
+  <rect x="1.5" y="1.5" width="917" height="153" rx="12" fill="url(#skBg)" stroke="#1E293B" stroke-width="1.5" />
+  <text x="460" y="23" class="hdr" text-anchor="middle">PUBLIC COMMITS, PRs &amp; ISSUES CADENCE (12M)</text>
+  <line x1="28" y1="32" x2="892" y2="32" stroke="#1E293B" stroke-width="1" />
+
+  <!-- Column 1: Total Public Activity -->
+  <g transform="translate(155, 76)">
+    <text x="0" y="0" class="num" fill="#F8FAFC" text-anchor="middle">600</text>
+    <text x="0" y="24" class="lbl" text-anchor="middle">Public Events (12M)</text>
+    <text x="0" y="44" class="sub" text-anchor="middle">54 Active Days • Peak 71 (Dec 11)</text>
+  </g>
+
+  <line x1="306" y1="44" x2="306" y2="138" stroke="#1E293B" stroke-width="1" />
+
+  <!-- Column 2: Current Streak Ring -->
+  <g transform="translate(460, 74)">
+    <circle cx="0" cy="-2" r="30" stroke="#1E293B" stroke-width="5" fill="#0B1120" />
+    <circle cx="0" cy="-2" r="30" stroke="url(#skRing)" stroke-width="5" fill="none" stroke-dasharray="156 34" stroke-linecap="round" transform="rotate(-90)" />
+    <text x="0" y="5" class="num" style="font-size:22px; fill:#38BDF8;" text-anchor="middle">2</text>
+    <text x="0" y="45" class="lbl" style="fill:#38BDF8;" text-anchor="middle">Current Streak (Days)</text>
+    <text x="0" y="64" class="sub" text-anchor="middle">Dec 10 – Dec 11</text>
+  </g>
+
+  <line x1="614" y1="44" x2="614" y2="138" stroke="#1E293B" stroke-width="1" />
+
+  <!-- Column 3: Longest Streak & Merge Rate -->
+  <g transform="translate(765, 76)">
+    <text x="0" y="0" class="num" style="fill:#C084FC;" text-anchor="middle">17</text>
+    <text x="0" y="24" class="lbl" text-anchor="middle">Longest Streak (Days)</text>
+    <text x="0" y="44" class="sub" text-anchor="middle">Nov 22 – Dec 8</text>
+  </g>
+</svg>
